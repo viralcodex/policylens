@@ -1,0 +1,143 @@
+{
+    "type": "object",
+    "properties": {
+        "privacyScore": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Overall privacy protection score where 100 is best"
+        },
+        "dataCollection": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "List of personal data types collected"
+        },
+        "collectionMethods": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Methods used to collect data"
+        },
+        "dataUsage": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "How collected data is used by the service"
+        },
+        "thirdPartySharing": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Third parties with whom data is shared"
+        },
+        "dataRetention": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "How long data is retained and deletion policies"
+        },
+        "securityMeasures": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Security measures to protect user data"
+        },
+        "userControl": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "What users can control regarding their data"
+        },
+        "userRights": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "User rights including access, deletion, and portability"
+        },
+        "cookies": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Cookie usage and tracking technologies"
+        },
+        "childrenPrivacy": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Policies regarding children's data and age restrictions"
+        },
+        "geographicScope": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Geographic regions and applicable laws (GDPR, CCPA, etc.)"
+        },
+        "suspiciousItems": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Concerning items or practices found"
+        },
+        "userAwareness": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Things users should be aware of before accepting"
+        },
+        "legalBindings": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Legal terms, exemptions, and liabilities"
+        },
+        "policyChanges": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "How policy changes are communicated to users"
+        },
+        "contactInfo": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Contact information for privacy concerns"
+        }
+    },
+    "required": [
+        "privacyScore",
+        "dataCollection",
+        "collectionMethods",
+        "dataUsage",
+        "thirdPartySharing",
+        "dataRetention",
+        "securityMeasures",
+        "userControl",
+        "userRights",
+        "cookies",
+        "childrenPrivacy",
+        "geographicScope",
+        "suspiciousItems",
+        "userAwareness",
+        "legalBindings",
+        "policyChanges",
+        "contactInfo"
+    ],
+    "additionalProperties": false
+}

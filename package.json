@@ -1,0 +1,18 @@
+{
+  "name": "privacy-policy-reader",
+  "version": "1.0.0",
+  "description": "AI-powered Chrome extension that analyzes privacy policies",
+  "scripts": {
+    "icons": "open generate-icons.html"
+  },
+  "keywords": [
+    "privacy",
+    "chrome-extension",
+    "ai",
+    "openai",
+    "privacy-policy",
+    "data-protection"
+  ],
+  "author": "",
+  "license": "MIT"
+}

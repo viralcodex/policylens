@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolicyLens</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="logo">
+        <h1>Policy Lens</h1>
+      </div>
+      <p class="tagline">AI-powered privacy analysis</p>
+    </header>
+
+    <main class="popup-main">
+      <!-- API Key Configuration -->
+      <section class="section">
+        <h2 class="section-title">Configuration</h2>
+        <div class="form-group">
+          <label for="api-key">OpenRouter API Key</label>
+          <div class="input-wrapper">
+            <input 
+              type="password" 
+              id="api-key" 
+              placeholder="sk-or-..." 
+              class="input-field"
+            />
+            <button id="toggle-key" class="btn-icon" title="Show/Hide">
+              <i id="eye-icon" class="fas fa-eye-slash"></i>
+            </button>
+          </div>
+          <p class="help-text">
+            Get your free API key from 
+            <a href="https://openrouter.ai/keys" target="_blank">OpenRouter</a>
+          </p>
+        </div>
+        
+        <button id="save-settings" class="btn-primary btn-full">
+          Save Settings
+        </button>
+        
+        <div id="save-status" class="status-message" style="display: none;"></div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="section">
+        <h2 class="section-title">Quick Actions</h2>
+        <button id="analyze-current" class="btn-secondary btn-full">
+          <i class="fas fa-file-alt"></i> Analyze Current Page
+        </button>
+      </section>
+
+      <!-- Settings -->
+      <section class="section">
+        <h2 class="section-title">Settings</h2>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="auto-detect" checked />
+            <span>Auto-detect privacy policies</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section section-footer">
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-value" id="analyses-count">0</span>
+            <span class="stat-label">Analyses</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">v1.0.0</span>
+            <span class="stat-label">Version</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

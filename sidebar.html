@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolicyLens Analysis</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <!-- URL Display -->
+  <div id="url-display" style="display: none;">
+    <span class="url-label">Analyzing:</span>
+    <span id="url-text" class="url-text"></span>
+  </div>
+  
+  <div id="sidebar-content">
+    <!-- Loading state -->
+    <div id="loading-state" class="state-container" style="display: none;">
+      <div class="loading-spinner"></div>
+      <p>Analyzing privacy policy...</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="error-state" class="state-container" style="display: none;">
+      <div class="error-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <p id="error-message">An error occurred</p>
+      <button id="retry-button" class="btn-primary">Try Again</button>
+    </div>
+
+    <!-- Results state -->
+    <div id="results-state" style="display: none;">
+      <!-- Privacy Score -->
+      <div class="section">
+        <div class="score-container">
+          <div class="score-circle" id="score-circle">
+            <span id="score-value">0</span>
+            <span class="score-label">/100</span>
+          </div>
+          <div class="score-description">
+            <h3 id="score-title">Privacy Score</h3>
+            <p id="score-subtitle">Overall privacy risk level</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Summary -->
+      <div class="section">
+        <div class="summary-card">
+          <h3 class="summary-title">
+            <i class="fas fa-bolt"></i>
+            Key Takeaways
+          </h3>
+          <div id="quick-summary" class="summary-content">
+            <p class="placeholder">Analyzing...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Cards -->
+      <div class="section">
+        <div class="category-card" data-category="data-collection">
+          <div class="card-header">
+            <div class="card-title-group">
+              <i class="fas fa-chart-bar"></i>
+              <h3 class="card-title">Data Collection</h3>
+              <span class="item-count" id="count-data-collection">0</span>
+            </div>
+            <span class="collapse-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="card-content expanded" id="data-collection">
+            <p class="placeholder">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="category-card" data-category="collection-methods">
+          <div class="card-header">
+            <div class="card-title-group">
+              <i class="fas fa-search"></i>
+              <h3 class="card-title">Collection Methods</h3>
+              <span class="item-count" id="count-collection-methods">0</span>
+            </div>
+            <span class="collapse-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="card-content expanded" id="collection-methods">
+            <p class="placeholder">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="category-card" data-category="user-control">
+          <div class="card-header">
+            <div class="card-title-group">
+              <i class="fas fa-cog"></i>
+              <h3 class="card-title">User Control</h3>
+              <span class="item-count" id="count-user-control">0</span>
+            </div>
+            <span class="collapse-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="card-content expanded" id="user-control">
+            <p class="placeholder">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="category-card" data-category="suspicious-items">
+          <div class="card-header">
+            <div class="card-title-group">
+              <i class="fas fa-exclamation-triangle"></i>
+              <h3 class="card-title">Suspicious Items</h3>
+              <span class="item-count" id="count-suspicious-items">0</span>
+            </div>
+            <span class="collapse-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="card-content expanded" id="suspicious-items">
+            <p class="placeholder">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="category-card" data-category="user-awareness">
+          <div class="card-header">
+            <div class="card-title-group">
+              <i class="fas fa-lightbulb"></i>
+              <h3 class="card-title">User Awareness</h3>
+              <span class="item-count" id="count-user-awareness">0</span>
+            </div>
+            <span class="collapse-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="card-content expanded" id="user-awareness">
+            <p class="placeholder">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="category-card" data-category="legal-bindings">
+          <div class="card-header">
+            <div class="card-title-group">
+              <i class="fas fa-balance-scale"></i>
+              <h3 class="card-title">Legal Bindings</h3>
+              <span class="item-count" id="count-legal-bindings">0</span>
+            </div>
+            <span class="collapse-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="card-content expanded" id="legal-bindings">
+            <p class="placeholder">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Legend -->
+      <div class="section">
+        <div class="risk-legend">
+          <h4 class="legend-title">Risk Level Guide</h4>
+          <div class="legend-items">
+            <span class="legend-item"><i class="fas fa-circle risk-icon-high"></i> High Risk</span>
+            <span class="legend-item"><i class="fas fa-circle risk-icon-medium"></i> Medium Risk</span>
+            <span class="legend-item"><i class="fas fa-circle risk-icon-low"></i> Low Risk</span>
+            <span class="legend-item"><i class="fas fa-circle risk-icon-info"></i> Information</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Initial state -->
+    <div id="initial-state" class="state-container">
+      <div class="welcome-icon"><i class="fas fa-lock"></i></div>
+      <h2>PolicyLens</h2>
+      <p>Click "Analyze Privacy Policy" to get AI-powered insights about data collection, usage, and privacy risks.</p>
+    </div>
+  </div>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>
