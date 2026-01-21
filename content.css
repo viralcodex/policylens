@@ -173,6 +173,13 @@
   line-height: 1;
 }
 
+.privacy-reader-header-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+#privacy-reader-download-report,
 #privacy-reader-close-sidebar {
   background: none;
   border: none;
@@ -186,8 +193,13 @@
   transition: background 0.2s ease;
 }
 
+#privacy-reader-download-report:hover,
 #privacy-reader-close-sidebar:hover {
   background: #f0f0f0;
+}
+
+#privacy-reader-download-report:hover {
+  color: #f97316;
 }
 
 #privacy-reader-sidebar-iframe {
