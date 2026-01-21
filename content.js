@@ -83,7 +83,7 @@ function cleanup() {
   eventListeners = [];
 }
 
-function addEventListener(element, event, handler, options) {
+function addTrackedEventListener(element, event, handler, options) {
   element.addEventListener(event, handler, options);
   eventListeners.push({ element, event, handler, options });
 }
@@ -123,8 +123,8 @@ function injectTopButton() {
     container.style.cssText = `top:${newTop}px;left:${newLeft}px;right:auto`;
   }, 150);
   
-  addEventListener(window, 'resize', updatePosition, { passive: true });
-  addEventListener(window, 'scroll', updatePosition, { passive: true });
+  addTrackedEventListener(window, 'resize', updatePosition, { passive: true });
+  addTrackedEventListener(window, 'scroll', updatePosition, { passive: true });
   
   // Recheck after delay for lazy-loaded elements
   setTimeout(updatePosition, 1000);
@@ -200,10 +200,10 @@ function injectTopButton() {
   cachedAnalyzeBtn.addEventListener('mousedown', startDrag);
   cachedAnalyzeBtn.addEventListener('touchstart', startDrag, { passive: false });
   
-  addEventListener(document, 'mousemove', moveDrag, { passive: false });
-  addEventListener(document, 'mouseup', endDrag, {});
-  addEventListener(document, 'touchmove', moveDrag, { passive: false });
-  addEventListener(document, 'touchend', endDrag, {});
+  addTrackedEventListener(document, 'mousemove', moveDrag, { passive: false });
+  addTrackedEventListener(document, 'mouseup', endDrag, {});
+  addTrackedEventListener(document, 'touchmove', moveDrag, { passive: false });
+  addTrackedEventListener(document, 'touchend', endDrag, {});
 }
 
 function injectSidebar() {
@@ -215,11 +215,18 @@ function injectSidebar() {
   sidebar.innerHTML = `
     <div class="privacy-reader-sidebar-header">
       <h2>Privacy Policy Analysis</h2>
-      <button id="privacy-reader-close-sidebar" aria-label="Close">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
+      <div class="privacy-reader-header-actions">
+        <button id="privacy-reader-download-report" aria-label="Download Report" title="Download PDF Report">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+        </button>
+        <button id="privacy-reader-close-sidebar" aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
     </div>
     <iframe id="privacy-reader-sidebar-iframe" src="${chrome.runtime.getURL('sidebar.html')}"></iframe>
   `;
@@ -228,6 +235,9 @@ function injectSidebar() {
   sidebarInjected = true;
   
   document.getElementById('privacy-reader-close-sidebar').addEventListener('click', closeSidebar);
+  document.getElementById('privacy-reader-download-report').addEventListener('click', () => {
+    sendToIframe('downloadReport');
+  });
 }
 
 function closeSidebar() {
